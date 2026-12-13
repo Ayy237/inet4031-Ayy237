@@ -1,0 +1,12 @@
+kubernetes_persistent_volume_claim_v1.db_data: Refreshing state... [id=default/db-data]
+kubernetes_service_v1.web: Refreshing state... [id=default/web]
+kubernetes_config_map_v1.app_config: Refreshing state... [id=default/app-config]
+kubernetes_network_policy_v1.db_from_web_only: Refreshing state... [id=default/db-from-web-only]
+kubernetes_service_v1.postgres_exporter: Refreshing state... [id=default/postgres-exporter]
+kubernetes_secret_v1.app_secrets: Refreshing state... [id=default/app-secrets]
+kubernetes_service_v1.db: Refreshing state... [id=default/db]
+kubernetes_deployment_v1.postgres_exporter: Refreshing state... [id=default/postgres-exporter]
+kubernetes_deployment_v1.db: Refreshing state... [id=default/db]
+kubernetes_deployment_v1.web: Refreshing state... [id=default/web]
+
+No changes. Your infrastructure matches the configuration.

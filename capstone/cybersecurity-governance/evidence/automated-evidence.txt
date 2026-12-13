@@ -1,0 +1,37 @@
+=== Evidence Collection Date ===
+Sun Dec 13 11:13:50 AM UTC 2026
+=== Kubernetes Nodes ===
+NAME              STATUS   ROLES           AGE   VERSION        INTERNAL-IP   EXTERNAL-IP   OS-IMAGE             KERNEL-VERSION             CONTAINER-RUNTIME
+inet4031-server   Ready    control-plane   70d   v1.36.5+k3s1   10.0.2.15     <none>        Ubuntu 26.04.1 LTS   7.0.0-43-generic (arm64)   containerd://2.3.4-k3s1.36
+=== Application Pods ===
+NAME                                 READY   STATUS    RESTARTS      AGE
+db-7c75685cc5-mb9gx                  1/1     Running   0             54m
+postgres-exporter-664d9d4bcd-6zb22   1/1     Running   4 (94m ago)   34d
+web-745ff9f75b-z4phj                 1/1     Running   0             41m
+=== Network Policies ===
+NAME               POD-SELECTOR   AGE
+db-from-exporter   app=db         34d
+db-from-web-only   app=db         42d
+=== Namespace Security ===
+NAME      STATUS   AGE   LABELS
+default   Active   70d   kubernetes.io/metadata.name=default,pod-security.kubernetes.io/audit=restricted,pod-security.kubernetes.io/warn=restricted
+=== Container Security ===
+NAME   SECURITY
+db     map[runAsGroup:999 runAsNonRoot:true runAsUser:999]
+web    map[allowPrivilegeEscalation:false capabilities:map[drop:[ALL]] privileged:false readOnlyRootFilesystem:false runAsNonRoot:true]
+=== Resource Limits ===
+NAME   RESOURCES
+db     map[limits:map[cpu:500m memory:512Mi] requests:map[cpu:100m memory:128Mi]]
+web    map[limits:map[cpu:500m memory:256Mi] requests:map[cpu:50m memory:64Mi]]
+=== RBAC Permissions ===
+get secrets:
+no
+delete pods:
+no
+create deployments:
+no
+=== Database Health ===
+/var/run/postgresql:5432 - accepting connections
+=== Application Health ===
+200
+=== Evidence Collection Complete ===
