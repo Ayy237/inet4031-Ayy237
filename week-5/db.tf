@@ -17,6 +17,11 @@ resource "kubernetes_persistent_volume_claim_v1" "db_data" {
 }
 
 resource "kubernetes_deployment_v1" "db" {
+  lifecycle {
+    ignore_changes = [
+      spec[0].template[0].metadata[0].annotations["kubectl.kubernetes.io/restartedAt"]
+    ]
+  }
   metadata {
     name   = "db"
     labels = { app = "db" }
@@ -42,8 +47,12 @@ resource "kubernetes_deployment_v1" "db" {
         container {
           name  = "db"
           image = "postgres:16"
-          args  = ["postgres", "-c", "shared_preload_libraries=pg_stat_statements"]
-
+          security_context {
+            run_as_user                = 999
+            run_as_group               = 999
+            run_as_non_root            = true
+            allow_privilege_escalation = false
+          }
           port {
             container_port = 5432
           }

@@ -1,0 +1,8 @@
+Sun Dec 13 10:23:13 AM UTC 2026
+NAME              STATUS   ROLES           AGE   VERSION        INTERNAL-IP   EXTERNAL-IP   OS-IMAGE             KERNEL-VERSION             CONTAINER-RUNTIME
+inet4031-server   Ready    control-plane   70d   v1.36.5+k3s1   10.0.2.15     <none>        Ubuntu 26.04.1 LTS   7.0.0-43-generic (arm64)   containerd://2.3.4-k3s1.36
+NAME                                 READY   STATUS    RESTARTS      AGE
+db-7c75685cc5-mb9gx                  1/1     Running   0             4m18s
+postgres-exporter-664d9d4bcd-6zb22   1/1     Running   4 (44m ago)   34d
+web-76fb749d9f-n5zxd                 1/1     Running   0             3m3s
+/var/run/postgresql:5432 - accepting connections

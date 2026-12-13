@@ -1,0 +1,16 @@
+=== Service Accounts ===
+NAME      AGE
+default   70d
+=== RBAC Roles and Bindings ===
+No resources found in default namespace.
+=== Access Secrets ===
+no
+=== Delete Pods ===
+no
+=== Create Deployments ===
+no
+=== Application Status ===
+NAME                                 READY   STATUS    RESTARTS      AGE
+db-7c75685cc5-mb9gx                  1/1     Running   0             49m
+postgres-exporter-664d9d4bcd-6zb22   1/1     Running   4 (88m ago)   34d
+web-745ff9f75b-z4phj                 1/1     Running   0             35m

@@ -1,0 +1,13 @@
+=== Network Policies ===
+NAME               POD-SELECTOR   AGE
+db-from-exporter   app=db         34d
+db-from-web-only   app=db         42d
+=== Authorized Database Access ===
+PASS: Web can connect to database
+=== PostgreSQL Exporter ===
+pg_up 1
+=== Unauthorized Database Access ===
+command terminated with exit code 1
+Connection exit code: 1
+=== Application Health ===
+200

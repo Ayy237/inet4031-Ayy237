@@ -20,3 +20,21 @@
 Note: Pass means the test was executed and produced
 the expected report, not that the system is free of
 security vulnerabilities.
+
+## Final Security Validation
+
+| Test ID | Test Case | Actual Result | Status |
+|---|---|---|---|
+| QA-07 | Database non-root execution | UID 999 | Pass |
+| QA-08 | Web non-root execution | UID 10001 | Pass |
+| QA-09 | Authorized database connection | Connection successful | Pass |
+| QA-10 | Unauthorized database connection | Exit code 1 | Pass |
+| QA-11 | PostgreSQL exporter | pg_up 1 | Pass |
+| QA-12 | Default account access to secrets | Denied | Pass |
+| QA-13 | Default account deletion of pods | Denied | Pass |
+| QA-14 | Default account creation of deployments | Denied | Pass |
+| QA-15 | Application health | HTTP 200 | Pass |
+| QA-16 | Automated evidence collection | Report generated | Pass |
+| QA-17 | Pod security audit and warning | Labels configured | Pass |
+| QA-18 | Database health | Accepting connections | Pass |
+| QA-19 | Clean environment rebuild | Not yet verified | Pending |

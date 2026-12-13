@@ -30,14 +30,15 @@ resource "kubernetes_deployment_v1" "web" {
 
         container {
           name              = "web"
-          image             = "week-4-web:latest"
-          image_pull_policy = "IfNotPresent"
+          image             = "week-4-web:v2"
+          image_pull_policy = "Never"
 
           port {
             container_port = 5000
           }
 
           security_context {
+            run_as_non_root            = true
             allow_privilege_escalation = false
 
             capabilities {

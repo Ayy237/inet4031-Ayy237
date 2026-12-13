@@ -30,3 +30,39 @@
 2. Identify fixes that can be implemented safely.
 3. Run security scans again after changes.
 4. Document remaining risks and supporting evidence.
+
+## Final Security Results
+
+- Database and web containers are configured to run as non-root.
+- Web container privilege escalation is disabled.
+- Web container Linux capabilities are dropped.
+- CPU and memory requests and limits are configured.
+- Database network access is restricted through NetworkPolicies.
+- Unauthorized database connection testing failed as expected.
+- RBAC tests denied the three tested privileged operations.
+- PostgreSQL monitoring returned pg_up 1.
+- Application health returned HTTP 200.
+- Automated evidence collection completed successfully.
+- Restricted pod security audit and warning labels are configured.
+
+## Final Scan Results
+
+Trivy reported zero misconfigurations in the exported final
+deployment manifests.
+
+Kube-score reported nine critical check entries in the final
+deployment scan. Remaining findings include image pull policies,
+low database UID/GID, writable root filesystems, ephemeral
+storage limits, and NetworkPolicy coverage.
+
+The baseline and final scan scopes differ, so the results
+cannot be treated as a direct numerical reduction in findings.
+The final deployment-only scan did not include the existing
+NetworkPolicy manifests.
+
+## Conclusion
+
+The application remains operational after security hardening.
+Several security controls were improved and verified through
+runtime testing. Remaining findings require further remediation
+and compatibility testing.

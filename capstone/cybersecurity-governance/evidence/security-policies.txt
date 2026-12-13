@@ -1,0 +1,18 @@
+=== Namespace Security Policies ===
+NAME      STATUS   AGE   LABELS
+default   Active   70d   kubernetes.io/metadata.name=default,pod-security.kubernetes.io/audit=restricted,pod-security.kubernetes.io/warn=restricted
+=== Container Security Settings ===
+NAME   SECURITY
+db     map[runAsGroup:999 runAsNonRoot:true runAsUser:999]
+web    map[allowPrivilegeEscalation:false capabilities:map[drop:[ALL]] privileged:false readOnlyRootFilesystem:false runAsNonRoot:true]
+=== Resource Limits ===
+NAME   RESOURCES
+db     map[limits:map[cpu:500m memory:512Mi] requests:map[cpu:100m memory:128Mi]]
+web    map[limits:map[cpu:500m memory:256Mi] requests:map[cpu:50m memory:64Mi]]
+=== Application Status ===
+NAME                                 READY   STATUS    RESTARTS      AGE
+db-7c75685cc5-mb9gx                  1/1     Running   0             53m
+postgres-exporter-664d9d4bcd-6zb22   1/1     Running   4 (93m ago)   34d
+web-745ff9f75b-z4phj                 1/1     Running   0             39m
+=== Application Health ===
+200
