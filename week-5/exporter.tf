@@ -21,6 +21,17 @@ resource "kubernetes_deployment_v1" "postgres_exporter" {
 
       spec {
         container {
+          resources {
+            requests = {
+              cpu    = "50m"
+              memory = "64Mi"
+            }
+            limits = {
+              cpu    = "250m"
+              memory = "128Mi"
+            }
+          }
+
           name  = "postgres-exporter"
           image = "quay.io/prometheuscommunity/postgres-exporter:v0.15.0"
 
