@@ -66,3 +66,26 @@ The application remains operational after security hardening.
 Several security controls were improved and verified through
 runtime testing. Remaining findings require further remediation
 and compatibility testing.
+
+## Final CI Security Gate Verification
+
+The initial GitHub security gate identified four missing CPU
+and memory resource checks in the PostgreSQL exporter.
+
+The exporter configuration was updated with:
+- CPU request: 50m
+- CPU limit: 250m
+- Memory request: 64Mi
+- Memory limit: 128Mi
+
+The changes were applied successfully using OpenTofu.
+All three application workloads were running and ready.
+The final OpenTofu plan reported no changes.
+
+All four GitHub CI checks passed on pull request #25
+after the exporter fix.
+
+The earlier Trivy and Kube-score results represent scans
+performed before this final exporter adjustment. Passing
+the targeted CI security gate does not mean all broader
+security findings have been resolved.
